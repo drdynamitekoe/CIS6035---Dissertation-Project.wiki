@@ -708,8 +708,9 @@ public class scoreTracker : MonoBehaviour
    public int getScore()
 
     {
-        return score; 
-//The scorfe is shown to the plaer
+
+        return score; //The score is shown to the player
+
     }
 
     // Update is called once per frame
