@@ -403,6 +403,325 @@ public class floatingHealthBar : MonoBehaviour
 
 # Heads Up Display (HUD) Scripts
 
+## bossHealth
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+public class bossHealth : MonoBehaviour
+{
+
+    public Slider slider; //The health bar
+    public Gradient gradient; //Health bar gradient
+    public Image fill; //The amount of healh within th bar
+
+    public void SetMaxBossHealth(int bossHealth) //The starting helath value (100%)
+    {
+        slider.maxValue = bossHealth; //The max health is set
+        slider.value = bossHealth; //The health value within the slider
+        fill.color = gradient.Evaluate(1f); //The gradient of the health bar
+    }
+
+    public void SetBossHealth(int bossHealth)
+    {
+        slider.value = bossHealth; //The health value within the slider
+        fill.color = gradient.Evaluate(slider.normalizedValue); //The gradient of the health bar
+    }
+}
+
+## chiRefill
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+public class chiRefill : MonoBehaviour
+{
+
+    public int maxChi = 100; //The starting chi value
+    private int currentChi; //The current chi value
+    public energyBar chiBar; //The chi bar
+
+    void Start()
+    {
+        currentChi = maxChi; //the starting chi bar is set to the maximum energy bar
+        chiBar.SetMaxEnergy(maxChi);
+    }
+
+    void OnTriggerEnter(Collider collision) //A collision is detected 
+    {
+        currentChi = maxChi; //The players health at the start 
+        chiBar.SetMaxEnergy(maxChi);
+        chiBar.SetEnergy(maxChi); //The bar is set to maximum health  
+
+        GameObject otherObject = collision.gameObject;
+        Destroy(gameObject); //the resource is destroyed when collided with
+    }
+}
+
+## enemyHealth
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+public class enemyHealth : MonoBehaviour
+{
+
+    public Slider slider; //The health bar
+    public Gradient gradient; //Health bar gradient
+    public Image fill; //The amount of healh within th bar
+
+    public void SetMaxEnemyHealth(int enemyHealth) //The starting helath value (100%)
+    {
+        slider.maxValue = enemyHealth; //The max health is set
+        slider.value = enemyHealth; //The health value within the slider
+        fill.color = gradient.Evaluate(1f); //The gradient of the health bar
+    }
+
+    public void SetEnemyHealth(int enemyHealth)
+    {
+        slider.value = enemyHealth; //The health value within the slider
+        fill.color = gradient.Evaluate(slider.normalizedValue); //The gradient of the health bar
+    }
+}
+
+## energyBar
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+public class energyBar : MonoBehaviour
+{
+
+    public Slider slider; //The energy bar
+    public Gradient gradient; //the energy bar gradient
+    public Image fill; //The amount of energy within the bar
+
+    public void SetMaxEnergy(int energy) //The starting energy level (100%)
+    {
+        slider.maxValue = energy; //The max energy level is set
+        slider.value = energy; //The energy value within the slider
+        fill.color = gradient.Evaluate(1f); //The gradient of the energy bar
+    }
+
+    public void SetEnergy(int energy)
+    {
+        slider.value = energy; //The energy value within the slider
+        fill.color = gradient.Evaluate(slider.normalizedValue);//The gradient of the energy bar
+}
+}
+
+## halfHealthRefill
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+using TMPro;
+
+public class halfHealthRefill : MonoBehaviour
+{
+
+    public int maxHealth = 50; //The players maximum health
+    public int currentHealth; //The players current health
+    public healthBar healthBar; //The health bar itself
+
+    void Start()
+    {
+        currentHealth = maxHealth; //The players health at the start 
+        healthBar.SetMaxHealth(maxHealth);
+        healthBar.SetHealth(maxHealth); //The bar is set to maximum health  
+    }
+
+    void OnTriggerEnter(Collider collision) //A collision is detected 
+    {
+        currentHealth = maxHealth / 2; //The players health at the start 
+        healthBar.SetMaxHealth(maxHealth / 2);
+        healthBar.SetHealth(maxHealth / 2); //The bar is set to maximum health  
+
+
+        GameObject otherObject = collision.gameObject;
+        Destroy(gameObject); //the resource is destroyed when collided with
+
+    }
+
+}
+
+## healthBar
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+public class healthBar : MonoBehaviour
+{
+
+    public Slider slider; //The health bar
+    public Gradient gradient; //Health bar gradient
+    public Image fill; //The amount of healh within th bar
+
+    public void SetMaxHealth(int health) //The starting helath value (100%)
+    {
+        slider.maxValue = health; //The max health is set
+        slider.value = health; //The health value within the slider
+        fill.color = gradient.Evaluate(1f); //The gradient of the health bar
+    }
+
+    public void SetHealth(int health)
+    {
+        slider.value = health; //The health value within the slider
+        fill.color = gradient.Evaluate(slider.normalizedValue); //The gradient of the health bar
+    } 
+}
+
+## healthRefill 
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+using TMPro;
+
+public class healthRefill : MonoBehaviour
+{
+
+    public int maxHealth = 100; //The players maximum health
+    private int currentHealth; //The players current health
+    public healthBar healthBar; //The health bar itself
+
+
+    void OnTriggerEnter(Collider collision) //A collision is detected 
+    {
+        currentHealth = maxHealth; //The players health at the start 
+        healthBar.SetMaxHealth(maxHealth);
+        healthBar.SetHealth(maxHealth); //The bar is set to maximum health  
+
+        GameObject otherObject = collision.gameObject;
+        Destroy(gameObject); //the resource is destroyed when collided with
+    }
+}
+
+## lifeManager 
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+using TMPro;
+
+public class lifeManager : MonoBehaviour
+{
+
+    public TMP_Text lifeText;
+    public int lifeCount;
+
+    void OnTriggerEnter(Collider collision) //A collision is detected
+    {
+        GameObject otherObject = collision.gameObject;
+        lifeTracker myTracker = otherObject.GetComponent<lifeTracker>(); //The life tracker is located 
+
+        if (myTracker != null)
+        {
+            Destroy(gameObject); 
+            lifeCount = lifeCount + 1;
+            lifeText.text = lifeCount.ToString(); //The additional life is converted in a way that it can be displayed in the HUD
+        }
+    }
+}
+
+## lifeTracker
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+public class lifeTracker : MonoBehaviour
+{
+
+    [SerializeField] private int life = 3; 
+
+    public int getLife()
+    {
+        return life; //the players number of lives
+    }
+
+    // Update is called once per frame
+    public void setLife(int newLifeValue)
+    {
+        life = newLifeValue; 
+    }
+
+    public void incrementLife(int lifeToAdd)
+    {
+        life += lifeToAdd; //The number of lives is updated 
+    }
+}
+
+## scoreTracker
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+public class scoreTracker : MonoBehaviour
+{
+
+    [SerializeField] private int score = 0; //The value of points that is assigned to the resource
+
+   public int getScore()
+    {
+        return score; //The scorfe is shown to the plaer
+    }
+
+    // Update is called once per frame
+    public void setScore(int newScoreValue)
+    {
+        score = newScoreValue; //The score is shown to the player
+    }
+
+    public void incrementScore(int amountToAdd)
+    {
+        score += amountToAdd; //The score is updated 
+    }
+}
+
 # Level Scripts
 
 ## earthquake
