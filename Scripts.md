@@ -1,8 +1,6 @@
 # Camera Scripts
 
 ## cameraMovement
-{
-
 using System.Collections; 
 
 using System.Collections.Generic; 
