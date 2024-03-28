@@ -1,218 +1,17 @@
 
-# Enemy AI Scripts 
-
-## boss
-
-using System.Collections;
-
-using System.Collections.Generic;
-
-using UnityEngine;
-
-using UnityEngine.UI;
-
-using TMPro;
-
-public class boss : MonoBehaviour
-{
-
-    public int maxBossHealth = 100; // The players starting health
-
-    public int currentBossHealth; //the players current health
-
-    public bossHealth bossHealthBar; //The health bar within the HUD
-
-    public AudioSource BGM;
-
-    public static bool GameIsCompleted = false; //The game over conditions
-
-    public GameObject gameCompletionCutscene; //the game over screen
-
-    public GameObject hudUI; //The HUD 
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        currentBossHealth = maxBossHealth; //Health is set to maximum at the start
-        bossHealthBar.SetMaxBossHealth(maxBossHealth); //Health bar fill is also set to maximum
-    }
-
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.N)) //The space button is pressed
-        {
-            takeDamage(5); //Health is lost (testing purposes)
-
-        }
-
-        if (currentBossHealth <= 0) //Health reaches zero
-        {
-            GameCompleted(); //The game is lost
-        }
-
-    }
-
-
-    void takeDamage(int damage) //Function for taking damage
-    {
-        currentBossHealth -= damage; //The health is decreased by the amount of damage taken
-        bossHealthBar.SetBossHealth(currentBossHealth); //The healthbar also decreases
-    }
-
-    void GameCompleted() //The function for when the game over conditions are set
-    {
-        gameCompletionCutscene.SetActive(true); //The game over screen is displayed
-        hudUI.SetActive(false); // The HUD is disabled
-        BGM.Stop();
-        GameIsCompleted = true; //The game is lost
-    }
-}
-
-## Enemy
-
-using System.Collections;
-
-using System.Collections.Generic;
-
-using UnityEngine;
-
-using UnityEngine.UI;
-
-using TMPro;
-
-public class Enemy : MonoBehaviour
-{
-
-    public int maxEnemyHealth = 100; // The players starting health
-
-    public int currentEnemyHealth; //the players current health
-
-    public enemyHealth enemyHealthBar; //The health bar within the HUD
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        currentEnemyHealth = maxEnemyHealth; //Health is set to maximum at the start
-        enemyHealthBar.SetMaxEnemyHealth(maxEnemyHealth); //Health bar fill is also set to maximum
-    }
-
-        private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("Ice")) 
-        {
-            takeDamage(20); //Health is lost (testing purposes)
-        }
-
-        if (currentEnemyHealth <= 0) //Health reaches zero
-        {
-            Destroy(gameObject); //The game is lost
-        }
-
-    }
-
-
-    void takeDamage(int damage) //Function for taking damage
-    {
-        currentEnemyHealth -= damage; //The health is decreased by the amount of damage taken
-        enemyHealthBar.SetEnemyHealth(currentEnemyHealth); //The healthbar also decreases
-    }
-
-}
-
-## enemyAfter
-
-using System.Collections;
-
-using System.Collections.Generic;
-
-using UnityEngine;
-
-using UnityEngine.AI;
-
-
-public class enemyAfter : MonoBehaviour
-{
-
-    GameObject player;
-
-    NavMeshAgent agent;
-
-    [SerializeField] LayerMask groundLayer, playerLayer;
-
-    //patrol
-    Vector3 destPoint;
-    bool walkpointSet;
-    [SerializeField] float range;
-
-    //state change
-    [SerializeField] float sightRange, attackRange;
-    bool playerInSight, playerInAttackRange;
-
-    [SerializeField]
-    float _moveSpeed = 15.0f;
-
-
-
-    // Use this for initialization
-    void Start()
-    {
-        agent = GetComponent<NavMeshAgent>();
-        player = GameObject.Find("Player");
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        playerInSight = Physics.CheckSphere(transform.position, sightRange, playerLayer);
-        playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, playerLayer);
-
-        if(!playerInSight && !playerInAttackRange) Patrol();
-        if (playerInSight && !playerInAttackRange) Chase();
-        if (playerInSight && playerInAttackRange) Attack();
-
-    }
-
-    void Chase()
-    {
-        agent.SetDestination(player.transform.position);
-    }
-
-    void Attack()
-        {
-
-    }
-
-    void Patrol()
-    {
-        if (!walkpointSet) SearchForDest();
-        if (walkpointSet) agent.SetDestination(destPoint);
-        if (Vector3.Distance(transform.position, destPoint) < 10) walkpointSet = false;
-    }
-
-    void SearchForDest()
-    {
-        float z = Random.Range(-range, range);
-        float x = Random.Range(-range, range);
-
-        destPoint = new Vector3(transform.position.x + x, transform.position.y, transform.position.z + z);
-
-        if (Physics.Raycast(destPoint, Vector3.down, groundLayer))
-        {
-            walkpointSet = true;
-        }
-    }
-}
-
 ## floatingHealthBar
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
 
 public class floatingHealthBar : MonoBehaviour
 {
+
     [SerializeField] private Slider slider;
 
     public void UpdateHealthBar(float currentEnemyHealth, float maxEnemyHealth)
@@ -234,12 +33,16 @@ public class floatingHealthBar : MonoBehaviour
 ## earthquake
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
 
 public class earthquake : MonoBehaviour
 {
+
     public float timeBetweenQuakes = 30; //The time between each individual earthquake
     public float timeForQuakes = 15; //The time that the earthquakes are active for
     public GameObject palace; //The boss level pagoda
@@ -288,12 +91,16 @@ public class earthquake : MonoBehaviour
 ## LevelManager
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
+
     public string menuScene;
     public string levelScene;
     public string bossScene;
@@ -330,12 +137,16 @@ public class LevelManager : MonoBehaviour
 ## slowMeteor
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
 
 public class slowMeteors : MonoBehaviour
 {
+
     public float timeBetweenQuakes = 30; //The time between each individual earthquake
     public float timeForQuakes = 15; //The time that the earthquakes are active for
     public GameObject meteors; //The boss level pagoda
@@ -385,11 +196,14 @@ public class slowMeteors : MonoBehaviour
 ## Spin
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
 
 public class Spin : MonoBehaviour
 {
+
     public Vector3 angle;
     public float speed = 5;
 
@@ -412,13 +226,18 @@ public class Spin : MonoBehaviour
 ## graphicsSelector
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
+
 using TMPro;
 
 public class graphicsSelector : MonoBehaviour
 { 
+
     public TMP_Dropdown graphicsDropdown; //The dropdown list
 
     public void setQuality(int qualityIndex) //The game quality
@@ -430,13 +249,18 @@ public class graphicsSelector : MonoBehaviour
 ## resolutionSelector
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
+
 using TMPro;
 
 public class resolutionSelector : MonoBehaviour
 {
+
     public TMP_Dropdown resolutionDropdown; //The dropdown list
     Resolution[] resolutions; //The contents of the dropdown list
 
@@ -471,13 +295,17 @@ public class resolutionSelector : MonoBehaviour
 ## volumeManager
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
 
 public class volumeManager : MonoBehaviour
 
 {
+
     public Slider volumeSlider; //The volume slided
 
     // Start is called before the first frame update
