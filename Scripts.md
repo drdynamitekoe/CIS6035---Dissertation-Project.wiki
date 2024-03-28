@@ -132,6 +132,7 @@ using UnityEngine.AI;
 
 public class enemyAfter : MonoBehaviour
 {
+
     GameObject player;
 
     NavMeshAgent agent;
