@@ -71,15 +71,22 @@ public class boss : MonoBehaviour
 ## Enemy
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
+
 using TMPro;
 
 public class Enemy : MonoBehaviour
 {
+
     public int maxEnemyHealth = 100; // The players starting health
+
     public int currentEnemyHealth; //the players current health
+
     public enemyHealth enemyHealthBar; //The health bar within the HUD
 
     // Start is called before the first frame update
