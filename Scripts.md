@@ -35,10 +35,15 @@ using UnityEngine;
 public class cameraSwitcher : MonoBehaviour
 {
     public GameObject camera1; //The first person camera
+
     public GameObject camera2; //The third person camera 
+
     public GameObject camera3; //The rear view camera
+
     public GameObject camera4; //The rear view camera
+
     public GameObject camera5; //The rear view camera
+
     public GameObject camera6; //The rear view camera
 
     // Update is called once per frame
