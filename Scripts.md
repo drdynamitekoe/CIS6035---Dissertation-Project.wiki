@@ -66,7 +66,6 @@ public class boss : MonoBehaviour
         BGM.Stop();
         GameIsCompleted = true; //The game is lost
     }
-
 }
 
 ## Enemy
