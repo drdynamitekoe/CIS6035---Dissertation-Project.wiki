@@ -2,7 +2,7 @@
 
 ## cameraMovement
 
-`using System.Collections; 
+using System.Collections; 
 
 using System.Collections.Generic; 
 
@@ -18,7 +18,7 @@ public class cameraMovement : MonoBehaviour
         float horizontal = Input.GetAxis("Mouse X");
         transform.Rotate(horizontal * _turnSpeed * Vector3.up, Space.World);
     }
-}`
+}
 
 ## cameraSwitcher
 
