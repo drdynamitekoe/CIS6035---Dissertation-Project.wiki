@@ -706,6 +706,7 @@ public class scoreTracker : MonoBehaviour
     [SerializeField] private int score = 0; 
 
 //The value of points that is assigned to the resource
+
    public int getScore()
     {
         return score; //The scorfe is shown to the plaer
