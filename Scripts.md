@@ -129,11 +129,17 @@ using TMPro;
 public class JadePieceCollisions : MonoBehaviour
 {
     [SerializeField] int pointValue; //The point value for the resource
+
     public TMP_Text scoreText; //The score within the HUD
+
     public TMP_Text lifeText; //The score within the HUD
+
     private int theScore = 0; //The score at the start of the level
+
     private int totalScore; //The players total score
+
     private int lifeCount = 3;
+
     [SerializeField] private float turnSpeed = 30f;
 
     void Update()
