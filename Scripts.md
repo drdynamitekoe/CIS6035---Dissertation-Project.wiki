@@ -1,7 +1,6 @@
 # Camera Scripts
 
 ## cameraMovement
-{
 
 using System.Collections; 
 
@@ -23,7 +22,6 @@ public class cameraMovement : MonoBehaviour
     }
 }
 
-}
 
 ## cameraSwitcher
 
