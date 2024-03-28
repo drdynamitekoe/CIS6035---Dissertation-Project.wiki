@@ -890,7 +890,7 @@ public class slowMeteors : MonoBehaviour
 
 # Menu Scripts
 
-## emdGoal
+## endGoal
 
 using System.Collections;
 
@@ -899,6 +899,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class endGoal : MonoBehaviour
+
 { 
 
 public GameObject winnerScreenUI; //The congratulations screen
