@@ -2,6 +2,7 @@
 
 ## cameraMovement
 {
+
 using System.Collections; 
 
 using System.Collections.Generic; 
@@ -19,6 +20,7 @@ public class cameraMovement : MonoBehaviour
         transform.Rotate(horizontal * _turnSpeed * Vector3.up, Space.World);
     }
 }
+
 }
 ## cameraSwitcher
 
