@@ -117,9 +117,13 @@ public class cameraSwitcher : MonoBehaviour
 ## JadePieceCollisions
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
+
 using TMPro;
 
 public class JadePieceCollisions : MonoBehaviour
