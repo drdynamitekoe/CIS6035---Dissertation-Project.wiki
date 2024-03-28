@@ -888,6 +888,547 @@ public class slowMeteors : MonoBehaviour
 
 }
 
+# Menu Scripts
+
+## emndGoal
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+public class endGoal : MonoBehaviour
+{ 
+
+public GameObject winnerScreenUI; //The congratulations screen
+
+public GameObject hudUI; //The HUD screen
+
+public GameObject thePlayer; //The player character needed to the collision detection
+
+public static bool GameIsWon = false; //The condition required for the game to be won
+
+    void OnTriggerEnter(Collider collision) //A collision is detected 
+    {
+
+        winnerScreenUI.SetActive(true); //The win screen is shown
+        hudUI.SetActive(false); //The HUD is disabled
+        Time.timeScale = 0f; //The game is paused/stopped
+        GameIsWon = true; //The game is won
+
+        GameObject otherObject = collision.gameObject;
+        Destroy(gameObject); //the resource is destroyed when collided with
+
+    }
+}
+
+## gameOverScreen
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.SceneManagement;
+
+public class gameOverScreen : MonoBehaviour
+{
+
+    public GameObject gameOverScreenUI; //The game over screen
+
+    public void RestartGame() //The game is restarted
+    {
+        SceneManager.LoadScene("Level One"); //Level One is reloaded
+    }
+
+}
+
+## GameQuit
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+public class GameQuit : MonoBehaviour
+{
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    public void QuitGame() //The game is stopped
+    {
+        Application.Quit();
+    }
+}
+
+## LevelBegin
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.SceneManagement;
+
+public class LevelBegin: MonoBehaviour
+{
+
+    public GameObject videoScreen; 
+
+    public GameObject hudUI; //the HUD
+
+    public GameObject BGM;
+
+ public GameObject player; //The player object
+
+    public GameObject camera; //The first person camera for the first vehicle
+
+    void Start()
+    {
+        Time.timeScale = 0f; // The scene is paused
+    }
+
+    public void GameStart() //The first vehicle is chosen
+    {
+        videoScreen.SetActive(false); 
+        hudUI.SetActive(true); //the HUD is displayed
+        BGM.SetActive(true);
+        player.SetActive(true); //The player object
+        Time.timeScale = 1f; //The scene starts
+
+        camera.SetActive(true);
+
+    }
+
+    public void LoadMenu() //The menu is loaded
+    {
+        Time.timeScale = 1f; //The scene is unpaused
+        SceneManager.LoadScene("Main Menu"); //The main menu is loaded
+    }
+
+}
+
+## pauseMenu
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.SceneManagement;
+
+public class pauseMenu : MonoBehaviour
+{
+    public static bool GameIsPaused = false; //The pause conditions
+
+    public GameObject pauseMenuUI; //The pause menu
+
+    public GameObject hudMenuUI; //The heads up display menu
+
+    public GameObject controlsMenuUI; //The controls menu
+
+    public GameObject settingsMenuUI; //The settings menu
+
+    public GameObject hudUI; //The HUD screen
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape)) //The escape button is pressed
+        {
+            if (GameIsPaused) //The game is currently paused
+            {
+                Resume(); //The game resumes
+                
+            }
+            else
+            {
+                Pause(); //The game is paused if the game is currently running
+                
+            }
+        }
+    }
+
+    public void Resume() //The resume game button function
+    {
+        pauseMenuUI.SetActive(false); //The pause menu is disabled
+       hudMenuUI.SetActive(false); //The hud menu is disabled
+        settingsMenuUI.SetActive(false); //The settings menu is disabled
+        controlsMenuUI.SetActive(false); //The controls menu is disabled
+        hudUI.SetActive(true); //The HUD is displayed once more
+        Time.timeScale = 1f; //The scene resumes
+        GameIsPaused = false; //The game is currently unpaused
+
+    }
+
+    void Pause() //The pause game button function
+    {
+        pauseMenuUI.SetActive(true); //The pause menu is displayed
+        hudUI.SetActive(false); //The HUD is disabled
+        Time.timeScale = 0f; // The scene is paused
+        GameIsPaused = true; //The game is currently paused
+    }
+
+    public void LoadMenu() //The load menu button function
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Main Menu");
+    }
+
+
+    public void RestartGame() //The Restart game button function
+    {
+
+        SceneManager.LoadScene("Level One"); //The level is restarted
+    }
+
+    public void QuitGame() //The quit game button function
+    {
+        Debug.Log("Quitting Game");
+        Application.Quit(); //The game is quit
+    }
+
+}
+
+# Player Scripts 
+
+## player 
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+using TMPro;
+
+public class player : MonoBehaviour
+{
+
+    public int maxHealth = 100; // The players starting health
+
+    public int currentHealth; //the players current health
+
+    public healthBar healthBar; //The health bar within the HUD
+
+    public int maxEnergy = 100; //The players starting energy
+
+    public int currentEnergy; //The players current energy
+
+    public energyBar energyBar; //The energy bar within the HUD
+
+    public static bool GameIsOver = false; //The game over conditions
+
+   public GameObject gameOverScreenUI; //the game over screen
+
+    public GameObject hudUI; //The HUD 
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        currentHealth = maxHealth; //Health is set to maximum at the start
+        healthBar.SetMaxHealth(maxHealth); //Health bar fill is also set to maximum
+
+        currentEnergy = maxEnergy; //Energy is set to maximum at the start
+        energyBar.SetMaxEnergy(maxEnergy); //Energy bar fill is also set to maximum
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space)) //The space button is pressed
+        {
+            takeDamage(10); //Health is lost (testing purposes)
+            loseEnergy(10); //Energy is lost (testing purposes)
+        }
+
+        if (currentHealth <= 0) //Health reaches zero
+        {
+            GameOver(); //The game is lost
+        }
+
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log("Collision detected" + collision.gameObject.name);
+    }
+
+        void takeDamage(int damage) //Function for taking damage
+    {
+        currentHealth -= damage; //The health is decreased by the amount of damage taken
+        healthBar.SetHealth(currentHealth); //The healthbar also decreases
+    }
+
+    void loseEnergy(int power) //Function for losing energy
+    {
+        currentEnergy -= power; //The energy us decreased by the amount of power used
+        energyBar.SetEnergy(currentEnergy); //The energy bar also decreases
+    }
+
+
+    void GameOver() //The function for when the game over conditions are set
+    {
+   gameOverScreenUI.SetActive(true); //The game over screen is displayed
+       hudUI.SetActive(false); // The HUD is disabled
+        GameIsOver = true; //The game is lost
+    }
+
+}
+
+## playerControls
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using UnityEngine.UI;
+
+public class playerControls : MonoBehaviour
+{
+
+    [SerializeField] private float _moveSpeed = 2f; //The speed the player is moving in
+    [SerializeField] private float _turnSpeed = 10f; //The speed the player turns in
+    public float jumpForce = 500;
+    private Rigidbody playerRb;
+    public bool isOnGround;
+   CharacterController _characterController;
+    void Awake() => _characterController = GetComponent<CharacterController>();
+
+    void Start()
+    {
+        playerRb = GetComponent<Rigidbody>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    { 
+        float horizontal = Input.GetAxis("Mouse X");
+        transform.Rotate(horizontal * _turnSpeed * Vector3.up, Space.World);
+
+        float vertical = Input.GetAxis("Mouse Y");
+        transform.Rotate(vertical * _turnSpeed * Vector3.up, Space.World);
+
+        if (Input.GetKey(KeyCode.Q))
+            transform.Rotate(Time.deltaTime * _turnSpeed * Vector3.down); //turns player left
+
+        if (Input.GetKey(KeyCode.E))
+            transform.Rotate(Time.deltaTime * _turnSpeed * Vector3.up); //turns player right
+
+        if (Input.GetKey(KeyCode.D))
+            transform.position += Time.deltaTime * _moveSpeed * transform.right; //moves player right
+
+        if (Input.GetKey(KeyCode.A))
+            transform.position += Time.deltaTime * _moveSpeed * -transform.right; //moves player left
+
+        if (Input.GetKey(KeyCode.W))
+            transform.position += Time.deltaTime * _moveSpeed * transform.forward; //moves player forward
+
+        if (Input.GetKey(KeyCode.S))
+            transform.position += Time.deltaTime * _moveSpeed * -transform.forward; //moves player back
+
+        if (Input.GetKey(KeyCode.C))
+            transform.position += Time.deltaTime * _moveSpeed * -transform.up; //moves player Up
+
+        if (Input.GetKey(KeyCode.Z))
+            transform.position += Time.deltaTime * _moveSpeed * transform.up; //moves player Down
+
+    }
+}
+
+## shootingChiBlast
+
+using System.Collections;
+
+using System.Collections.Generic;
+
+using UnityEngine;
+
+public class shootingChiBlast : MonoBehaviour
+{
+
+    public GameObject chiSpawn; public Transform spawnPoint; public GameObject chiBlast; //The bog standand chi blast
+    public GameObject fireSpawn; public Transform spawnPoint2; public GameObject fireBlast; //The fire chi blast 
+    public GameObject iceSpawn; public Transform spawnPoint3; public GameObject iceBlast; //The ice chi blast 
+    public GameObject windSpawn; public Transform spawnPoint4; public GameObject windBlast; //The wind chi blast 
+    public GameObject earthSpawn; public Transform spawnPoint5; public GameObject earthBlast; //The earth chi blast
+    public GameObject lightningSpawn; public Transform spawnPoint6; public GameObject lightningBlast; //The lightning chi blast 
+
+    public float speed = 300; //The speed of the projectile
+
+    // Start is called before the first frame update
+    void Start()
+    {
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            ShootChi(); ShootFire(); ShootIce();
+            ShootWind(); ShootEarth(); ShootLightning();
+        }
+
+    }
+
+            void OnTriggerEnter(Collider other) //A collision is detected 
+            {
+
+                if (other.gameObject.CompareTag("Fire"))
+                {
+                    Destroy(other.gameObject);
+                    chiBlast.SetActive(false); 
+                    fireBlast.SetActive(true); 
+                    iceBlast.SetActive(false); 
+                    windBlast.SetActive(false); 
+                    earthBlast.SetActive(false); 
+                    lightningBlast.SetActive(false); 
+                    StartCoroutine(Chi());
+                }
+
+                if (other.gameObject.CompareTag("Ice"))
+                {
+                    Destroy(other.gameObject);
+                    chiBlast.SetActive(false);
+                    fireBlast.SetActive(false); 
+                    iceBlast.SetActive(true); 
+                    windBlast.SetActive(false); 
+                    earthBlast.SetActive(false); 
+                    lightningBlast.SetActive(false); 
+                    StartCoroutine(Chi());
+                }
+
+                if (other.gameObject.CompareTag("Wind"))
+                {
+                    Destroy(other.gameObject);
+                    chiBlast.SetActive(false); 
+                    fireBlast.SetActive(false); 
+                    iceBlast.SetActive(false); 
+                    windBlast.SetActive(true); 
+                    earthBlast.SetActive(false); 
+                    lightningBlast.SetActive(false); 
+                    StartCoroutine(Chi());
+                }
+
+                if (other.gameObject.CompareTag("Earth"))
+                {
+                    Destroy(other.gameObject);
+                    chiBlast.SetActive(false); 
+                    fireBlast.SetActive(false);
+                    iceBlast.SetActive(false); 
+                    windBlast.SetActive(false); 
+                    earthBlast.SetActive(true); 
+                    lightningBlast.SetActive(false); 
+                    StartCoroutine(Chi());
+                }
+
+                if (other.gameObject.CompareTag("Lightning"))
+                {
+                    Destroy(other.gameObject);
+                    chiBlast.SetActive(false); 
+                    fireBlast.SetActive(false);
+                    iceBlast.SetActive(false);
+                    windBlast.SetActive(false); 
+                    earthBlast.SetActive(false);
+                    lightningBlast.SetActive(true); 
+                    StartCoroutine(Chi());
+                }
+            }
+
+    public void ShootChi() //The function for the standard chi blast
+    {
+
+        GameObject cb = Instantiate(chiBlast, spawnPoint.position, chiBlast.transform.rotation); //The projectile prefab is instantiated at the spawnpoint
+        Rigidbody rig = cb.GetComponent<Rigidbody>(); //The rigidbody for the projectile is accounted for
+        transform.position += Time.deltaTime * speed * transform.forward; //The projectile fires forward
+        rig.AddForce(spawnPoint.forward * speed, ForceMode.Impulse);
+    }
+
+
+public void ShootFire() //The function for the standard chi blast
+{
+
+    GameObject cb = Instantiate(fireBlast, spawnPoint2.position, fireBlast.transform.rotation); //The projectile prefab is instantiated at the spawnpoint
+    Rigidbody rig = cb.GetComponent<Rigidbody>(); //The rigidbody for the projectile is accounted for
+    transform.position += Time.deltaTime * speed * transform.forward; //The projectile fires forward
+    rig.AddForce(spawnPoint2.forward * speed, ForceMode.Impulse);
+}
+
+public void ShootIce() //The function for the standard chi blast
+{
+
+    GameObject cb = Instantiate(iceBlast, spawnPoint3.position, iceBlast.transform.rotation); //The projectile prefab is instantiated at the spawnpoint
+    Rigidbody rig = cb.GetComponent<Rigidbody>(); //The rigidbody for the projectile is accounted for
+    transform.position += Time.deltaTime * speed * transform.forward; //The projectile fires forward
+    rig.AddForce(spawnPoint3.forward * speed, ForceMode.Impulse);
+}
+
+
+public void ShootWind() //The function for the standard chi blast
+{
+
+    GameObject cb = Instantiate(windBlast, spawnPoint4.position, windBlast.transform.rotation); //The projectile prefab is instantiated at the spawnpoint
+    Rigidbody rig = cb.GetComponent<Rigidbody>(); //The rigidbody for the projectile is accounted for
+    transform.position += Time.deltaTime * speed * transform.forward; //The projectile fires forward
+    rig.AddForce(spawnPoint4.forward * speed, ForceMode.Impulse);
+}
+
+public void ShootEarth() //The function for the standard chi blast
+{
+
+    GameObject cb = Instantiate(earthBlast, spawnPoint5.position, earthBlast.transform.rotation); //The projectile prefab is instantiated at the spawnpoint
+    Rigidbody rig = cb.GetComponent<Rigidbody>(); //The rigidbody for the projectile is accounted for
+    transform.position += Time.deltaTime * speed * transform.forward; //The projectile fires forward
+    rig.AddForce(spawnPoint5.forward * speed, ForceMode.Impulse);
+}
+
+
+public void ShootLightning() //The function for the standard chi blast
+{
+
+    GameObject cb = Instantiate(lightningBlast, spawnPoint6.position, lightningBlast.transform.rotation); //The projectile prefab is instantiated at the spawnpoint
+    Rigidbody rig = cb.GetComponent<Rigidbody>(); //The rigidbody for the projectile is accounted for
+    transform.position += Time.deltaTime * speed * transform.forward; //The projectile fires forward
+    rig.AddForce(spawnPoint6.forward * speed, ForceMode.Impulse);
+}
+
+
+
+
+IEnumerator Chi()
+    {
+        yield return new WaitForSeconds(20);
+        chiBlast.SetActive(true); 
+        fireBlast.SetActive(false); 
+        iceBlast.SetActive(false); 
+        windBlast.SetActive(false); 
+        earthBlast.SetActive(false); 
+        lightningBlast.SetActive(false); 
+    }
+
+}
+       
+
 # Resource Scripts
 
 ## Spin
