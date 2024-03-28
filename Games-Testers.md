@@ -1,5 +1,7 @@
 I would like to personally thank the following people for taking the time to test my project and complete my questionnaires:
 
+# Coursemates
+
 * Aidan Appleton
 * Amara Frederickson
 * Chelsea Williams 
@@ -21,6 +23,8 @@ I would like to personally thank the following people for taking the time to tes
 
 
 I would also like to thank the following people for watching video footage of the project and completing the questionnaires due to a lack of the required software:
+
+# Friends 
 
 * Andy Rogers
 * Jamie Wareham
