@@ -21,7 +21,6 @@ public class cameraMovement : MonoBehaviour
     }
 }
 
-}
 ## cameraSwitcher
 
 using System.Collections;
