@@ -122,14 +122,20 @@ public class Enemy : MonoBehaviour
 ## enemyAfter
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.AI;
+
 
 public class enemyAfter : MonoBehaviour
 {
     GameObject player;
+
     NavMeshAgent agent;
+
     [SerializeField] LayerMask groundLayer, playerLayer;
 
     //patrol
