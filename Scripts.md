@@ -4,20 +4,30 @@
 ## boss
 
 using System.Collections;
+
 using System.Collections.Generic;
+
 using UnityEngine;
+
 using UnityEngine.UI;
+
 using TMPro;
 
 public class boss : MonoBehaviour
 {
+
     public int maxBossHealth = 100; // The players starting health
+
     public int currentBossHealth; //the players current health
+
     public bossHealth bossHealthBar; //The health bar within the HUD
+
     public AudioSource BGM;
 
     public static bool GameIsCompleted = false; //The game over conditions
+
     public GameObject gameCompletionCutscene; //the game over screen
+
     public GameObject hudUI; //The HUD 
 
     // Start is called before the first frame update
