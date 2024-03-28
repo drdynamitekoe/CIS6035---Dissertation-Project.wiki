@@ -128,6 +128,7 @@ using TMPro;
 
 public class JadePieceCollisions : MonoBehaviour
 {
+
     [SerializeField] int pointValue; //The point value for the resource
 
     public TMP_Text scoreText; //The score within the HUD
