@@ -51,38 +51,47 @@ This will hopefully invoke a feeling of nostalgia in players who have played the
 ### Characters 
 
 Tai Fu Tiger
+
 The titular player character of the game. This brash and determined young tiger remains devoted to his quest of vengeance against the Dragon Master. Whilst overconfident in his abilities he nonetheless understands the need for extensive guidance and training from the kung fu masters of the world. His stature as the sole remaining member of the Tiger clan makes him a target to many of the world’s inhabitants but his respectful nature and desire to help others make him easy for others to befriend and trust.
 
 
 The Dragon Master
+
 The antagonist of the game. This seemingly undefeatable emperor of the world rules the land with an iron fist. With his unparalleled kung fu prowess and mastery over magic along with complete obedience from the Snake clan, the Boar clan, and the Rat clan he no doubt prove to be the ultimate challenge for our budding hero. His atrocities against the Tiger clan and the Panda clan set the story in motion as Tai Fu sets out to defeat him and rid the world of his tyranny.
     
 
 Lau Fu
+
 A great warrior hailing from the legendary White Tiger clan.  The father of Tai Fu currently remains the only one to bravely oppose the Dragon Master and his armies. Not wanting to see his son perish he stashed him away in a safe place for the humble Panda clan to find in the hopes that he could live a safer life away from the prying eyes of his arch nemesis.
 
 
 Lo Ping
+
 The master of the panda clan remains a jolly and kind-hearted father figure for Tai Fu. After finding him alone he chose to adopt the young Tiger and raise him to be a respectable fighter. Nonetheless he is aware of the dangers that come with his adopted son’s existence and after seeing his homeland destroyed by the Dragon master, he encourages Tai Fu to seek out the worlds masters in hopes that he can avenge them both. 
 
 
 Sifu
+
 A wise and renowned master who like Tai Fu finds himself the sole survivor of his own clan. Time has left him powerless in his own right, but his knowledge makes him an invaluable source of guidance and focus for Taif Fu along his journey.
 
 
 The Leopard Master
+
 The elderly head of the leopard clan and father of Princess Lotus. As powerful as he is noble he only seeks to protect his followers from the Dragon master. Whilst hostile towards outsides he will gladly aid those who prove themselves worthy in combat against his daughter. 
 
 
 Princess Lotus
+
 The crown princess of the Leopard Clan and the only daughter of the Leopard master. Her femininity does well to mask her fighting skills. She is a fierce fighter who relishes in taunting and embarrassing her opponents whilst bombarding them with her acrobatic moves.
 
 
 Monkey Master
+
 The savvy and formidable leader of the monkey clan hides his unique fighting style well behind his constantly drunken demeanour. Whilst unperceived as a threat to the Dragon master his manoeuvrability, adaptability and quick wit will make him a great ally if his army of monkeys can be bested.
 
 
 Fei Lu
+
 The beautiful leader of the Crane clan finds herself in a never-ending war with leader of the Rat clan. Her deeply territorial clan will attack anything that could potentially threaten their home. She remains dignified and graceful in the presence of others and will always aid those that defend her.
 
 
@@ -94,6 +103,7 @@ The full list of clans within the world include:
 
 
 The Tiger Clan
+
 The strong and wise tiger clan were unfortunately hunted down and wiped out by the Dragon master during his campaign to rule over the lands.  They were seen as sources of inspiration for the other clans who looked to them for guidance during the Dragon masters’ transgressions. 
 
 
@@ -102,30 +112,37 @@ The evil Dragon clan have always lusted for power with countless wars amongst th
 
 
 The Panda Clan
+
 The peace-loving and harmonious panda clan often choose to stay away from violence as much as possible preferring to live monk-life lifestyles whilst the other clans fight amongst themselves. Whilst docile and unassuming they can still defend themselves using their specific forms of martial arts.
 
 
 The Leopard Clan
+
 The brave and territorial leopard clan were well known for their ferociousness and speed in battle.  Their fight back against the Dragon master and his tyranny led them to suffer from heavy casualties at the start of hi takeover. Despite this the remaining warriors were able to hide away and settle down deep within the jungle temples.
 
 
 The Mantis Clan 
+
 The patient and well-disciplined Mantis clan were the first clan to master the art of chi powers which unfortunately led the Dragon master to seek them out in hopes that they would join his armies and teach him their abilities. Upon their refusal he promptly wiped them out before they could become a threat to him. 
 
 
 The Crane Clan
+
 The crane clan is full of beautiful, graceful, and agile warriors; however, their vanity makes them easy to anger or exploit. They remain an enemy of the Dragon master but their refusal to be removed from their lands makes them and their leader a constant target.
 
 
 The Monkey Clan
+
 The monkey clan prefer to spend their days lazing about and getting drunk making it easy for the Dragon master to see them as a threat. Whilst reclusive they can easily overwhelm any opponent with their numbers if they ever choose to fight.
 
 
 The Boar Clan
+
 The powerful, heavily armoured and intimidating boar clan have also chosen to side with the Dragon master against the other clans. They are formidable but dim-witted foes that live within the mountains. Fighting them will be tough due to their brutish nature.
 
 
 The Rat Clan
+
 The rat clan remain another key component of the Dragon master’s army. Their endless pursuit of treasure led them to taking his side early on during his conquest. The lack empathy and honour towards the other clans often choosing to resent and oppose them instead. They prefer to patrol the seas over the land which makes it difficult for them to be found.
 
 
@@ -135,18 +152,22 @@ The list of enemy types includes:
 
 
 Rattlesnakes
+
 These bog-standard serpents will bite at the player and swipe at them with their tails.
 
 
 Cobras
+
 These serpents will hold spears and will stab at the player with them from a further distance than their rattlesnake counterparts.
 
 
 Pythons
+
 The beefed-up bruisers are incredibly strong and require a lot of damage to put down as they repeatedly punch at the player. They are seen as commanders of their red skinned underlings.
 
 
 Terror Plants
+
 These plants will continuously chomp towards any pray in their vicinity. They are incredibly weak and serve only to pester the player throughout the game.
 
 
@@ -197,22 +218,27 @@ The main game features in the world include:
 ### Pickups 
 
 The Chinese Coin
+
 These will be found at the end of each level and can only be obtained after completing the levels final trial. 
 
 
 Jade Pieces 
+
 These are collectable objects within the levels that can grant the player with an extra life if enough of them have been collected.
 
 
 Lanterns
+
 These Chinese lanterns will restore the players health bar.
 
 
 Chi Orbs
+
 These orbs will restore the players chi meter.
 
 
 Elemental Chi Scrolls
+
 These scrolls will not only restore the players chi meter, but they will also grant the player with temporary usage of the corresponding Chinese element on the scroll. These powers include:
 •	Fire
 •	Water
@@ -222,10 +248,12 @@ These scrolls will not only restore the players chi meter, but they will also gr
 
 
 Invincibility Chi Scroll
+
 This powerup will make the player temporarily invulnerable to damage, however they will still die if they fall of the stage. 
 
 
 Invisibility Chi Scroll
+
 This powerup will make the player invisible to all their enemies for a limited period of time. This adds an element of stealth to the game as the player can choose to surprise there toughest enemies.
    
 
