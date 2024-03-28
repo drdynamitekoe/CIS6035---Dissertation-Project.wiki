@@ -1034,6 +1034,7 @@ using UnityEngine.SceneManagement;
 
 public class pauseMenu : MonoBehaviour
 {
+
     public static bool GameIsPaused = false; //The pause conditions
 
     public GameObject pauseMenuUI; //The pause menu
