@@ -283,3 +283,38 @@ There will also be no physical media distribution of the game. It will only be a
 
 | Asset | Reason For Inclusion | Source | Picture | 
 | ----- | -------------------- | ------ | ------- | 
+
+### Textures 
+
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
+
+### Pictures 
+
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
+
+### Audio 
+
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
+
+### Animations 
+
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
+
+### UI
+
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
+
+### Scripts 
+
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
+
+### Other
+
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
