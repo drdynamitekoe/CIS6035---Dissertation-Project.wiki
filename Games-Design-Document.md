@@ -279,4 +279,7 @@ There will also be no physical media distribution of the game. It will only be a
 
 ## Asset List
 
+### Models 
 
+| Asset | Reason For Inclusion | Source | Picture | 
+| ----- | -------------------- | ------ | ------- | 
