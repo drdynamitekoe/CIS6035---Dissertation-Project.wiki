@@ -890,7 +890,7 @@ public class slowMeteors : MonoBehaviour
 
 # Menu Scripts
 
-## emndGoal
+## emdGoal
 
 using System.Collections;
 
@@ -910,6 +910,7 @@ public GameObject thePlayer; //The player character needed to the collision dete
 public static bool GameIsWon = false; //The condition required for the game to be won
 
     void OnTriggerEnter(Collider collision) //A collision is detected 
+
     {
 
         winnerScreenUI.SetActive(true); //The win screen is shown
@@ -1142,12 +1143,15 @@ public class player : MonoBehaviour
     public GameObject hudUI; //The HUD 
 
     // Start is called before the first frame update
+
     void Start()
     {
         currentHealth = maxHealth; //Health is set to maximum at the start
+
         healthBar.SetMaxHealth(maxHealth); //Health bar fill is also set to maximum
 
         currentEnergy = maxEnergy; //Energy is set to maximum at the start
+
         energyBar.SetMaxEnergy(maxEnergy); //Energy bar fill is also set to maximum
     }
 
@@ -1174,20 +1178,25 @@ public class player : MonoBehaviour
         void takeDamage(int damage) //Function for taking damage
     {
         currentHealth -= damage; //The health is decreased by the amount of damage taken
+
         healthBar.SetHealth(currentHealth); //The healthbar also decreases
     }
 
     void loseEnergy(int power) //Function for losing energy
     {
         currentEnergy -= power; //The energy us decreased by the amount of power used
+
         energyBar.SetEnergy(currentEnergy); //The energy bar also decreases
     }
 
 
     void GameOver() //The function for when the game over conditions are set
     {
+
    gameOverScreenUI.SetActive(true); //The game over screen is displayed
+
        hudUI.SetActive(false); // The HUD is disabled
+
         GameIsOver = true; //The game is lost
     }
 
