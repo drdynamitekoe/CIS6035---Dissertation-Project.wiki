@@ -34,6 +34,7 @@ using UnityEngine;
 
 public class cameraSwitcher : MonoBehaviour
 {
+
     public GameObject camera1; //The first person camera
 
     public GameObject camera2; //The third person camera 
